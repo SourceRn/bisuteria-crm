@@ -9,6 +9,7 @@ export default function Topbar({ titulo, onMenuClick }) {
   const navigate = useNavigate();
   const [abierto, setAbierto] = useState(false);
   const menuRef = useRef(null);
+  const ETIQUETAS_ROL = { admin: "Administrador", ventas: "Ventas", logistica: "Logística" };
 
   const inicial = usuario?.email?.charAt(0).toUpperCase() || "?";
 
@@ -48,9 +49,7 @@ export default function Topbar({ titulo, onMenuClick }) {
           <div className="topbar__menu">
             <div className="topbar__menu-header">
               <p className="topbar__menu-email">{usuario?.email}</p>
-              <p className="topbar__menu-role">
-                {perfil?.rol === "admin" ? "Administrador" : "Usuario"}
-              </p>            
+              <p className="topbar__menu-role">{ETIQUETAS_ROL[perfil?.rol] || "Usuario"}</p>
             </div>
             <button className="topbar__menu-item" onClick={handleLogout}>
               <IconLogout size={15} stroke={1.8} />

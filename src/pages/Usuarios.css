@@ -88,6 +88,9 @@
 .estado-badge--activo { background: var(--color-sage); color: var(--color-sage-dark); }
 .estado-badge--inactivo { background: #E8C4C4; color: #8A4F52; }
 
+.rol-badge--ventas { background: var(--color-bg); color: var(--color-text-soft); }
+.rol-badge--logistica { background: var(--color-gold); color: #4A3814; }
+
 .usuarios__actions {
   display: flex;
   gap: 10px;

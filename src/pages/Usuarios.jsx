@@ -5,7 +5,7 @@ import { getUsuarios, crearUsuarioAdmin, actualizarUsuarioAdmin, eliminarUsuario
 import "./Usuarios.css";
 import PasswordInput from "../components/ui/PasswordInput";
 
-const ROLES = ["admin", "usuario"];
+const ROLES = ["admin", "ventas", "logistica"];
 
 export default function Usuarios() {
   const { esAdmin, perfil } = useAuth();
@@ -14,7 +14,7 @@ export default function Usuarios() {
   const [error, setError] = useState(null);
   
   const [mostrarForm, setMostrarForm] = useState(false);
-  const [nuevo, setNuevo] = useState({ nombre: "", correo: "", password: "", confirmarPassword: "", rol: "usuario" });
+  const [nuevo, setNuevo] = useState({ nombre: "", correo: "", password: "", confirmarPassword: "", rol: "ventas" });
   const [guardando, setGuardando] = useState(false);
 
   function cargar() {
@@ -45,7 +45,7 @@ export default function Usuarios() {
         password: nuevo.password,
         rol: nuevo.rol,
       });
-      setNuevo({ nombre: "", correo: "", password: "", confirmarPassword: "", rol: "usuario" });
+      setNuevo({ nombre: "", correo: "", password: "", confirmarPassword: "", rol: "ventas" });
       setMostrarForm(false);
       cargar();
     } catch (err) {
