@@ -81,3 +81,19 @@
     display: block;
   }
 }
+
+.sidebar__link { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.sidebar__badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-danger);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

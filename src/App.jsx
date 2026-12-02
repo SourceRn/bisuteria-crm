@@ -9,6 +9,8 @@ import MiActividad from "./pages/MiActividad";
 import Reportes from "./pages/Reportes";
 import Pedidos from "./pages/Pedidos";
 import Usuarios from "./pages/Usuarios";
+import Tickets from "./pages/Tickets";
+import TicketDetalle from "./pages/TicketDetalle";
 
 export default function App() {
   return (
@@ -73,6 +75,8 @@ export default function App() {
               </ProtectedRoute>
             }
           />
+          <Route path="/tickets" element={<ProtectedRoute><Tickets /></ProtectedRoute>} />
+          <Route path="/tickets/:id" element={<ProtectedRoute><TicketDetalle /></ProtectedRoute>} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

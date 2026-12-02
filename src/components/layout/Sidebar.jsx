@@ -2,10 +2,12 @@ import { NavLink } from "react-router-dom";
 import { IconX } from "@tabler/icons-react";
 import { useAuth } from "../../context/AuthContext";
 import "./Sidebar.css";
+import TicketsBadge from "./TicketBadge";
 
 const LINKS_BASE = [
   { to: "/", label: "Dashboard", end: true },
   { to: "/clientes", label: "Clientes" },
+  { to: "/tickets", label: "Atención a clientes" },
   { to: "/pedidos", label: "Pedidos" },
   { to: "/reportes", label: "Reportes" },
   { to: "/mi-actividad", label: "Mi actividad" },
@@ -37,6 +39,7 @@ export default function Sidebar({ isOpen, onClose }) {
               className={({ isActive }) => `sidebar__link ${isActive ? "is-active" : ""}`}
             >
               {link.label}
+              {link.to === "/tickets" && <TicketsBadge />}
             </NavLink>
           ))}
         </nav>

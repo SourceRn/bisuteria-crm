@@ -75,3 +75,15 @@ export const getPedidos = (params = {}) => {
   return request(`/pedidos${query ? `?${query}` : ""}`);
 };
 export const getResumenPedidos = () => request("/pedidos/resumen");
+
+// Atencion a clientes (tickets)
+export const getTickets = (params = {}) => {
+  const q = new URLSearchParams(params).toString();
+  return request(`/tickets${q ? `?${q}` : ""}`);
+};
+export const getResumenTickets = () => request("/tickets/resumen");
+export const getTicket = (id) => request(`/tickets/${id}`);
+export const responderTicket = (id, mensaje) =>
+  request(`/tickets/${id}/mensajes`, { method: "POST", body: JSON.stringify({ mensaje }) });
+export const cambiarEstadoTicket = (id, estado) =>
+  request(`/tickets/${id}/estado`, { method: "PUT", body: JSON.stringify({ estado }) });
