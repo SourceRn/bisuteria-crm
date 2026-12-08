@@ -9,7 +9,7 @@ export default function Topbar({ titulo, onMenuClick }) {
   const navigate = useNavigate();
   const [abierto, setAbierto] = useState(false);
   const menuRef = useRef(null);
-  const ETIQUETAS_ROL = { admin: "Administrador", ventas: "Ventas", logistica: "Logística" };
+  const ETIQUETAS_ROL = { admin: "Administrador", ventas: "Ventas", logistica: "Logística", soporte: "Soporte" };
 
   const inicial = usuario?.email?.charAt(0).toUpperCase() || "?";
 

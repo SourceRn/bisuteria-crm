@@ -5,7 +5,7 @@ import { getUsuarios, crearUsuarioAdmin, actualizarUsuarioAdmin, eliminarUsuario
 import "./Usuarios.css";
 import PasswordInput from "../components/ui/PasswordInput";
 
-const ROLES = ["admin", "ventas", "logistica"];
+const ROLES = ["admin", "ventas", "logistica", "soporte"];
 
 export default function Usuarios() {
   const { esAdmin, perfil } = useAuth();

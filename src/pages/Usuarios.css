@@ -82,6 +82,8 @@
   border-radius: var(--radius-full);
 }
 
+.rol-badge--soporte { background: var(--color-lavender); color: var(--color-lavender-dark); }
+
 .rol-badge--admin { background: var(--color-lavender); color: var(--color-lavender-dark); }
 .rol-badge--usuario { background: var(--color-bg); color: var(--color-text-soft); }
 

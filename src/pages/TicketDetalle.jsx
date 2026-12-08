@@ -5,12 +5,15 @@ import { getTicket, responderTicket, cambiarEstadoTicket } from "../services/api
 import { etiquetaTicket } from "./Tickets";
 import useAutoRefresh, { sinCambios } from "../hooks/useAutoRefresh";
 import "./Tickets.css";
+import { useAuth } from "../context/AuthContext";
 
 const INTERVALO_MS = 3000;
 const fechaHora = (f) => new Date(f).toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" });
 
 export default function TicketDetalle() {
   const { id } = useParams();
+  const { perfil } = useAuth();
+  const puedeVerCliente = perfil?.rol !== "soporte";
   const [ticket, setTicket] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
@@ -114,7 +117,11 @@ export default function TicketDetalle() {
 
       <div className="tk-head">
         <div className="tk-cliente">
-          <Link to={`/clientes/${ticket.cliente_id}`} className="tk-link">{ticket.cliente_nombre}</Link>
+          {puedeVerCliente ? (
+            <Link to={`/clientes/${ticket.cliente_id}`} className="tk-link">{ticket.cliente_nombre}</Link>
+          ) : (
+            <strong>{ticket.cliente_nombre}</strong>
+          )}
           <span>{ticket.cliente_correo}</span>
           {ticket.cliente_telefono && <span>Tel. {ticket.cliente_telefono}</span>}
           {ticket.folio_orden && <span>Pedido relacionado: <strong>{ticket.folio_orden}</strong></span>}

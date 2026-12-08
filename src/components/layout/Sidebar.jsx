@@ -13,9 +13,21 @@ const LINKS_BASE = [
   { to: "/mi-actividad", label: "Mi actividad" },
 ];
 
+const RUTAS_SOPORTE = ["/tickets", "/mi-actividad"];
+
 export default function Sidebar({ isOpen, onClose }) {
-  const { esAdmin } = useAuth();
-  const links = esAdmin ? [...LINKS_BASE, { to: "/usuarios", label: "Usuarios" }] : LINKS_BASE;
+  const { esAdmin, perfil } = useAuth();
+
+  // 1) Primero armamos la lista según admin (como ya hacías)
+  const linksBase = esAdmin
+    ? [...LINKS_BASE, { to: "/usuarios", label: "Usuarios" }]
+    : LINKS_BASE;
+
+  // 2) Si el rol es "soporte", solo dejamos tickets y mi-actividad
+  const links =
+    perfil?.rol === "soporte"
+      ? linksBase.filter((l) => RUTAS_SOPORTE.includes(l.to))
+      : linksBase;
 
   return (
     <>
